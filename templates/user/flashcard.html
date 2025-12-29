@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flashcard-wrapper fade-in">
+  <div class="flashcard-card">
+    <h3 class="mb-4"> Flashcard</h3>
+
+    <div id="word" class="flashcard-word">
+      Loading...
+    </div>
+
+    <div id="meaning" class="flashcard-meaning">
+      Please wait
+    </div>
+
+    <div class="flashcard-actions d-flex justify-content-center gap-3">
+      <button class="btn btn-soft-primary" onclick="speak()">
+        🔊 Pronounce
+      </button>
+      <button class="btn btn-primary" onclick="loadCard()">
+        Next Card ➡️
+      </button>
+    </div>
+
+    <p class="flashcard-hint">
+      Klik <strong>Next Card</strong> untuk mempelajari kosakata baru
+    </p>
+  </div>
+</div>
+
+<script>
+let currentWord = "";
+
+function loadCard() {
+  document.getElementById("word").innerText = "Loading...";
+  document.getElementById("meaning").innerText = "";
+
+  fetch("/api/flashcard")
+    .then(res => res.json())
+    .then(data => {
+      if (!data.word) {
+        document.getElementById("word").innerText = "No Data";
+        document.getElementById("meaning").innerText = "-";
+        return;
+      }
+      currentWord = data.word;
+      document.getElementById("word").innerText = data.word;
+      document.getElementById("meaning").innerText = data.meaning;
+    })
+    .catch(() => {
+      document.getElementById("word").innerText = "Error";
+      document.getElementById("meaning").innerText = "Failed to load data";
+    });
+}
+
+function speak() {
+  if (!currentWord) return;
+  const msg = new SpeechSynthesisUtterance(currentWord);
+  msg.lang = "en-US";
+  speechSynthesis.speak(msg);
+}
+
+loadCard();
+</script>
+
+{% endblock %}

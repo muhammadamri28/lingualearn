@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container fade-in">
+  <h1 class="dashboard-title">
+    Welcome, {{ user.username }} <span>👋</span>
+  </h1>
+  <p class="text-muted mb-4">
+    Let’s continue your language journey today
+  </p>
+
+  <div class="row g-4">
+    <!-- PROGRESS -->
+    <div class="col-md-8">
+      <div class="card">
+        <h5 class="mb-3">Learning Progress</h5>
+
+        <div class="display-4 text-white">
+          {{ user.score }}
+        </div>
+        <p class="text-muted mb-3">Total Score</p>
+
+        <!-- Progress Bar -->
+        {% set percent = user.score if user.score <= 100 else 100 %}
+        <div class="progress mb-4">
+          <div class="progress-bar" style="width: {{ percent }}%"></div>
+        </div>
+
+        <h6 class="mb-2">🏆 Achievements</h6>
+        {% if achievements %}
+          {% for a in achievements %}
+            <span class="achievement-badge me-2 mb-2">
+              {{ a.title }}
+            </span>
+          {% endfor %}
+        {% else %}
+          <p class="text-muted">No achievements yet</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="col-md-4">
+      <div class="card">
+        <h5 class="mb-3">👤 Profile</h5>
+
+        <p><strong>Username</strong><br>{{ user.username }}</p>
+        <p>
+          <strong>Role</strong><br>
+          <span class="badge bg-info">
+            {{ "Admin" if user.is_admin else "User" }}
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHORTCUT -->
+  <div class="mt-5 d-flex gap-3 flex-wrap">
+    <a href="{{ url_for('vocabulary') }}" class="btn btn-soft-primary">📘 Vocabulary</a>
+    <a href="{{ url_for('flashcard') }}" class="btn btn-soft-success">🃏 Flashcard</a>
+    <a href="{{ url_for('quiz_page') }}" class="btn btn-soft-warning">📝 Quiz</a>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Register | LinguaLearn{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper fade-in">
+  <div class="auth-card card">
+
+    <div class="text-center mb-4">
+      <h2 class="auth-title">Create Account </h2>
+      <p class="auth-subtitle">
+        Mulai belajar bahasa dengan cara modern
+      </p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-danger mb-3">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input
+          type="text"
+          name="username"
+          class="form-control"
+          placeholder="Buat username"
+          required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          name="password"
+          class="form-control"
+          placeholder="Buat password"
+          required>
+      </div>
+
+      <button class="btn btn-primary w-100 mb-3">
+        Daftar Sekarang
+      </button>
+    </form>
+
+    <div class="auth-footer text-center">
+      <p class="text-muted m-0">
+        Sudah punya akun?
+        <a href="{{ url_for('login') }}">Login</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
